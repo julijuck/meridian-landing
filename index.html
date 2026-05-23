@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian — AI-Powered Stakeholder Intelligence for Regulatory Teams</title>
+  <meta name="description" content="Meridian replaces manual spreadsheets with a living database of stakeholder profiles, auto-enriched in real time. Built for regulatory, public policy, and corporate affairs teams at crypto and fintech companies operating across LatAm and the US.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://meridian.ai">
+  <style>
+    /* ── Reset & Custom Properties ── */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#0F172A;
+      --navy-light:#1E293B;
+      --slate-50:#F8FAFC;
+      --slate-100:#F1F5F9;
+      --slate-200:#E2E8F0;
+      --slate-300:#CBD5E1;
+      --slate-400:#94A3B8;
+      --slate-500:#64748B;
+      --slate-600:#475569;
+      --slate-700:#334155;
+      --slate-800:#1E293B;
+      --slate-900:#0F172A;
+      --blue:#2563EB;
+      --blue-hover:#1D4ED8;
+      --blue-light:#EFF6FF;
+      --blue-50:#EFF6FF;
+      --red-light:#FEF2F2;
+      --red:#DC2626;
+      --teal:#0D9488;
+      --white:#FFFFFF;
+      --radius-sm:6px;
+      --radius:10px;
+      --radius-lg:16px;
+      --radius-xl:24px;
+      --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+      --shadow:0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.06);
+      --shadow-md:0 4px 6px -1px rgba(15,23,42,.07),0 2px 4px -2px rgba(15,23,42,.05);
+      --shadow-lg:0 10px 15px -3px rgba(15,23,42,.08),0 4px 6px -4px rgba(15,23,42,.05);
+      --max-width:1200px;
+      --font-sans:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    }
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    body{font-family:var(--font-sans);color:var(--slate-900);background:var(--white);line-height:1.6;font-size:16px}
+    img,svg{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+
+    /* ── Typography ── */
+    h1{font-size:clamp(2.5rem,5.5vw,3.75rem);font-weight:800;line-height:1.1;letter-spacing:-0.025em}
+    h2{font-size:clamp(2rem,4vw,2.75rem);font-weight:700;line-height:1.2;letter-spacing:-0.02em}
+    h3{font-size:1.25rem;font-weight:600;line-height:1.35}
+    .section-label{font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue)}
+    .section-sub{font-size:1.125rem;color:var(--slate-500);max-width:600px;margin:0 auto}
+    @media(min-width:768px){.section-sub{font-size:1.25rem}}
+
+    /* ── Layout ── */
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 1.5rem}
+    @media(min-width:768px){.container{padding:0 2.5rem}}
+    section{padding:5rem 0}
+    @media(min-width:768px){section{padding:7rem 0}}
+    .text-center{text-align:center}
+
+    /* ── Buttons ── */
+    .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.5rem;font-size:0.9375rem;font-weight:600;border-radius:var(--radius);border:2px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap}
+    .btn-primary{background:var(--blue);color:var(--white);border-color:var(--blue)}
+    .btn-primary:hover{background:var(--blue-hover);border-color:var(--blue-hover);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+    .btn-outline{background:transparent;color:var(--slate-900);border-color:var(--slate-300)}
+    .btn-outline:hover{border-color:var(--slate-400);background:var(--slate-50)}
+    .btn-white{background:var(--white);color:var(--blue);border-color:var(--white)}
+    .btn-white:hover{background:var(--blue-50);border-color:var(--blue-50)}
+    .btn-lg{padding:0.875rem 2rem;font-size:1rem}
+
+    /* ── Nav ── */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--slate-200)}
+    nav .container{display:flex;align-items:center;justify-content:space-between;height:4rem}
+    .nav-logo{display:flex;align-items:center;gap:0.5rem;font-weight:700;font-size:1.25rem;color:var(--navy)}
+    .nav-logo svg{width:28px;height:28px}
+
+    /* ── Hero ── */
+    #hero{padding-top:8rem;padding-bottom:5rem;overflow:hidden}
+    @media(min-width:768px){#hero{padding-top:9rem;padding-bottom:7rem}}
+    #hero .container{display:grid;gap:3rem}
+    @media(min-width:1024px){#hero .container{grid-template-columns:1fr 1fr;align-items:center;gap:4rem}}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.875rem;font-weight:500;color:var(--slate-500);margin-bottom:1.5rem}
+    .hero-eyebrow .badge{background:var(--blue-light);color:var(--blue);padding:0.25rem 0.625rem;border-radius:100px;font-size:0.75rem;font-weight:600}
+    .hero-copy h1{margin-bottom:1.5rem}
+    .hero-copy .sub{font-size:1.125rem;color:var(--slate-500);line-height:1.7;margin-bottom:2rem;max-width:540px}
+    @media(min-width:768px){.hero-copy .sub{font-size:1.25rem}}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:1rem}
+    .hero-meta{font-size:0.8125rem;color:var(--slate-400)}
+
+    /* Hero visual — abstract network */
+    .hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+    .hero-graphic{width:100%;max-width:520px;aspect-ratio:1/0.85}
+    .network-viz{width:100%;height:100%}
+
+    /* ── Logo Bar ── */
+    .logo-bar{padding:2.5rem 0;border-top:1px solid var(--slate-100);border-bottom:1px solid var(--slate-100)}
+    .logo-bar .container{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+    .logo-bar span{font-size:0.8125rem;color:var(--slate-400);font-weight:500}
+    .logo-placeholder{font-size:1.125rem;font-weight:700;color:var(--slate-300);letter-spacing:0.02em}
+
+    /* ── Problem ── */
+    #problem{background:var(--slate-50)}
+    #problem h2{margin-bottom:1rem}
+    #problem .section-sub{margin-bottom:3.5rem}
+    .problem-grid{display:grid;gap:1.5rem}
+    @media(min-width:768px){.problem-grid{grid-template-columns:repeat(3,1fr)}}
+    .problem-card{background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:2rem;transition:box-shadow .2s}
+    .problem-card:hover{box-shadow:var(--shadow-lg)}
+    .problem-card .icon-wrap{width:44px;height:44px;border-radius:var(--radius);background:var(--red-light);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem}
+    .problem-card h3{font-size:1.0625rem;margin-bottom:0.5rem}
+    .problem-card p{color:var(--slate-500);font-size:0.9375rem;line-height:1.65}
+
+    /* ── How it works ── */
+    #how-it-works{background:var(--white)}
+    #how-it-works h2{margin-bottom:1rem}
+    #how-it-works .section-sub{margin-bottom:4rem}
+    .steps{display:grid;gap:2rem}
+    @media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr);gap:2.5rem}}
+    .step{position:relative;text-align:center}
+    .step-num{width:56px;height:56px;border-radius:50%;background:var(--blue-light);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.375rem;font-weight:700;margin:0 auto 1.5rem}
+    .step h3{margin-bottom:0.5rem}
+    .step p{color:var(--slate-500);font-size:0.9375rem;line-height:1.65}
+
+    /* Step connector line (desktop only) */
+    @media(min-width:768px){
+      .steps{position:relative}
+      .steps::before{content:"";position:absolute;top:28px;left:calc(16.67% + 28px);right:calc(16.67% + 28px);height:2px;background:var(--slate-200)}
+    }
+
+    /* ── Features ── */
+    #features{background:var(--slate-50)}
+    #features h2{margin-bottom:1rem}
+    #features .section-sub{margin-bottom:4rem}
+    .features-grid{display:grid;gap:1.5rem}
+    @media(min-width:768px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+    .feature-card{background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:2rem;transition:box-shadow .2s}
+    .feature-card:hover{box-shadow:var(--shadow-lg)}
+    .feature-card .f-icon{width:48px;height:48px;border-radius:var(--radius);background:var(--blue-light);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;color:var(--blue)}
+    .feature-card h3{margin-bottom:0.375rem}
+    .feature-card p{color:var(--slate-500);font-size:0.9375rem;line-height:1.65}
+
+    /* ── Audience ── */
+    #audience{background:var(--white)}
+    #audience h2{margin-bottom:1rem}
+    #audience .section-sub{margin-bottom:3.5rem}
+    .audience-grid{display:grid;gap:2rem}
+    @media(min-width:768px){.audience-grid{grid-template-columns:1fr 1fr}}
+    .audience-col h3{font-size:0.8125rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--slate-400);margin-bottom:1.5rem}
+    .audience-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+    .audience-tag{padding:0.5rem 1rem;border-radius:100px;font-size:0.875rem;font-weight:500;background:var(--slate-100);color:var(--slate-700)}
+    .audience-tag.highlight{background:var(--blue-light);color:var(--blue)}
+
+    /* ── Pricing ── */
+    #pricing{background:var(--slate-50)}
+    #pricing h2{margin-bottom:1rem}
+    #pricing .section-sub{margin-bottom:3.5rem}
+    .pricing-grid{display:grid;gap:1.5rem;max-width:720px;margin:0 auto}
+    @media(min-width:768px){.pricing-grid{grid-template-columns:1fr 1fr}}
+    .price-card{background:var(--white);border:1px solid var(--slate-200);border-radius:var(--radius-lg);padding:2rem;text-align:center;transition:box-shadow .2s}
+    .price-card:hover{box-shadow:var(--shadow-lg)}
+    .price-card.featured{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),var(--shadow-lg)}
+    .price-region{font-size:0.8125rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--slate-400);margin-bottom:0.5rem}
+    .price-amount{font-size:3rem;font-weight:800;color:var(--navy);line-height:1;margin-bottom:0.25rem}
+    .price-unit{font-size:1rem;color:var(--slate-500);font-weight:400}
+    .price-desc{color:var(--slate-500);font-size:0.875rem;margin:1rem 0 1.5rem}
+    .price-features{list-style:none;text-align:left;margin-bottom:1.5rem}
+    .price-features li{padding:0.4rem 0;font-size:0.875rem;color:var(--slate-600);display:flex;align-items:center;gap:0.5rem}
+    .price-features li::before{content:"";display:inline-block;width:16px;height:16px;background:var(--blue-light);border-radius:50%;flex-shrink:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%232563EB'%3E%3Cpath fill-rule='evenodd' d='M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+    .price-note{font-size:0.8125rem;color:var(--slate-400);margin-top:2rem}
+
+    /* ── CTA Footer ── */
+    #cta-footer{background:var(--navy);color:var(--white);padding:5rem 0;text-align:center}
+    @media(min-width:768px){#cta-footer{padding:7rem 0}}
+    #cta-footer .container{max-width:640px}
+    #cta-footer h2{color:var(--white);margin-bottom:1rem}
+    #cta-footer .cta-sub{color:var(--slate-400);font-size:1.125rem;margin-bottom:2.5rem;line-height:1.7}
+    .waitlist-form{display:flex;gap:0.75rem;max-width:420px;margin:0 auto 1rem}
+    .waitlist-form input{flex:1;padding:0.875rem 1rem;border-radius:var(--radius);border:2px solid var(--slate-700);background:var(--navy-light);color:var(--white);font-size:1rem;font-family:inherit;outline:none;transition:border-color .2s}
+    .waitlist-form input::placeholder{color:var(--slate-500)}
+    .waitlist-form input:focus{border-color:var(--blue)}
+    .waitlist-form .btn{flex-shrink:0}
+    .form-note{font-size:0.8125rem;color:var(--slate-500)}
+    .form-success{display:none;padding:2rem;background:var(--navy-light);border-radius:var(--radius-lg);border:1px solid var(--teal)}
+    .form-success h3{color:var(--white);margin-bottom:0.5rem}
+    .form-success p{color:var(--slate-400)}
+
+    /* ── Footer ── */
+    footer{padding:2.5rem 0;border-top:1px solid var(--slate-100)}
+    footer .container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    footer .copy{font-size:0.8125rem;color:var(--slate-400)}
+    footer .links{display:flex;gap:2rem}
+    footer .links a{font-size:0.8125rem;color:var(--slate-500);transition:color .2s}
+    footer .links a:hover{color:var(--slate-900)}
+
+    /* ── Responsive ── */
+    @media(max-width:767px){
+      .waitlist-form{flex-direction:column}
+      .hero-visual{display:none}
+      .hide-mobile{display:none}
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .animate{animation:fadeUp .6s ease-out both}
+    .delay-1{animation-delay:.1s}
+    .delay-2{animation-delay:.2s}
+    .delay-3{animation-delay:.3s}
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="#2563EB"/><path d="M6 18l4-8 4 6 4-10 4 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Meridian
+    </a>
+    <a href="#cta-footer" class="btn btn-primary hide-mobile">Request Early Access</a>
+  </div>
+</nav>
+
+<main>
+<!-- ── Hero ── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-copy animate">
+      <div class="hero-eyebrow">
+        <span class="badge">Pre-MVP</span> Stakeholder intelligence for regulatory teams
+      </div>
+      <h1>Stop tracking regulators in spreadsheets.</h1>
+      <p class="sub">Meridian is the AI-powered stakeholder intelligence platform built for regulatory and public policy teams. Profiles auto-enrich in real time, alerts land where you work, and meeting briefs generate in one click.</p>
+      <div class="hero-actions">
+        <a href="#cta-footer" class="btn btn-primary btn-lg">Request Early Access</a>
+        <a href="#how-it-works" class="btn btn-outline btn-lg">See how it works &rarr;</a>
+      </div>
+      <p class="hero-meta">Early access spots available. No commitment.</p>
+    </div>
+    <div class="hero-visual animate delay-1">
+      <div class="hero-graphic">
+        <svg class="network-viz" viewBox="0 0 480 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background grid lines -->
+          <line x1="40" y1="340" x2="440" y2="340" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="40" y1="280" x2="440" y2="280" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="40" y1="220" x2="440" y2="220" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+          <!-- Connections -->
+          <line x1="240" y1="120" x2="120" y2="200" stroke="#CBD5E1" stroke-width="2"/>
+          <line x1="240" y1="120" x2="360" y2="200" stroke="#CBD5E1" stroke-width="2"/>
+          <line x1="240" y1="120" x2="240" y2="260" stroke="#CBD5E1" stroke-width="2"/>
+          <line x1="120" y1="200" x2="80" y2="300" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="360" y1="200" x2="400" y2="300" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="240" y1="260" x2="160" y2="320" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="240" y1="260" x2="320" y2="320" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line x1="80" y1="300" x2="160" y2="320" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="400" y1="300" x2="320" y2="320" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+          <!-- Central node (Meridian) -->
+          <circle cx="240" cy="120" r="28" fill="#2563EB" opacity="0.15"/>
+          <circle cx="240" cy="120" r="16" fill="#2563EB"/>
+          <text x="240" y="125" text-anchor="middle" fill="white" font-size="11" font-weight="700">AI</text>
+          <!-- Nodes -->
+          <circle cx="120" cy="200" r="18" fill="white" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="360" cy="200" r="18" fill="white" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="240" cy="260" r="18" fill="white" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="80" cy="300" r="14" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+          <circle cx="400" cy="300" r="14" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+          <circle cx="160" cy="320" r="14" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+          <circle cx="320" cy="320" r="14" fill="white" stroke="#CBD5E1" stroke-width="1.5"/>
+          <!-- Pulse ring -->
+          <circle cx="240" cy="120" r="40" fill="none" stroke="#2563EB" stroke-width="1.5" opacity="0.3">
+            <animate attributeName="r" from="28" to="48" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Labels -->
+          <text x="240" y="355" text-anchor="middle" fill="#94A3B8" font-size="12">Regulators · Legislators · Journalists · Industry</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Problem ── -->
+<section id="problem">
+  <div class="container text-center">
+    <p class="section-label">The Problem</p>
+    <h2>Your stakeholder map is out of date the moment you finish it.</h2>
+    <p class="section-sub">Regulatory teams at crypto and fintech companies track hundreds of contacts across five jurisdictions — manually. It's slow, error-prone, and never current.</p>
+    <div class="problem-grid">
+      <div class="problem-card text-left">
+        <div class="icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </div>
+        <h3>Spreadsheets don't scale</h3>
+        <p>You're tracking 300+ contacts across Argentina, Brazil, Colombia, Mexico, and the US. Every role change, every public statement, every new appointment — you update it by hand.</p>
+      </div>
+      <div class="problem-card text-left">
+        <div class="icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Hours lost to manual research</h3>
+        <p>Every morning, your team Googles the same regulators to check for news. Across five people, that's 15+ hours a week that could go into strategy — not searching.</p>
+      </div>
+      <div class="problem-card text-left">
+        <div class="icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>Missed moves become missed opportunities</h3>
+        <p>A regulator shifts stance on stablecoins. A key legislator gets a new chief of staff. You find out three weeks late — after your competitor already positioned for it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ── -->
+<section id="how-it-works">
+  <div class="container text-center">
+    <p class="section-label">How It Works</p>
+    <h2>From spreadsheet to intelligence in three steps.</h2>
+    <p class="section-sub">No manual data entry. No stale profiles. No missed signals.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Add a stakeholder</h3>
+        <p>Type a name and role — "María González, Head of Fintech Regulation, Banco de México." Meridian creates the profile instantly. Natural language. No forms.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>AI enriches automatically</h3>
+        <p>Meridian continuously scans news, public records, and regulatory filings to surface appointments, public statements, voting records, and industry stance — without you lifting a finger.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Get alerts that matter</h3>
+        <p>Set per-stakeholder or keyword-based alerts. Meridian pings you in Slack the moment something changes — before it hits the news cycle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ── -->
+<section id="features">
+  <div class="container text-center">
+    <p class="section-label">Capabilities</p>
+    <h2>Everything your team needs to stay ahead of the regulatory curve.</h2>
+    <p class="section-sub">Built for the workflow of policy and corporate affairs professionals — not for data scientists.</p>
+    <div class="features-grid">
+      <div class="feature-card text-left">
+        <div class="f-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3>AI-powered auto-enrichment</h3>
+        <p>Every stakeholder profile updates itself. News mentions, public statements, appointments, regulatory stances — pulled in real time. No manual research required.</p>
+      </div>
+      <div class="feature-card text-left">
+        <div class="f-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        </div>
+        <h3>Real-time alerts in Slack</h3>
+        <p>Get notified the moment a regulator changes stance, a legislator gets a new appointment, or a journalist covers your policy area. Per-stakeholder or keyword-based.</p>
+      </div>
+      <div class="feature-card text-left">
+        <div class="f-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>One-click meeting briefs</h3>
+        <p>Walking into a meeting with a regulator? Generate a complete brief — background, recent statements, known positions, and relationship history — in seconds, not hours.</p>
+      </div>
+      <div class="feature-card text-left">
+        <div class="f-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="11" r="2"/><circle cx="6" cy="11" r="2"/><circle cx="12" cy="17" r="2"/><line x1="12" y1="7" x2="7.5" y2="9.5"/><line x1="12" y1="7" x2="16.5" y2="9.5"/><line x1="6" y1="12.5" x2="10.5" y2="16"/><line x1="18" y1="12.5" x2="13.5" y2="16"/></svg>
+        </div>
+        <h3>Relationship mapping</h3>
+        <p>See the full network — who reports to whom, who influences which regulator, which journalists cover which beats. Visualize power structures across jurisdictions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Who It's For ── -->
+<section id="audience">
+  <div class="container text-center">
+    <p class="section-label">Who It's For</p>
+    <h2>Built for the teams that navigate regulatory complexity every day.</h2>
+    <p class="section-sub">If your job depends on knowing what regulators, legislators, and industry influencers are doing — Meridian is for you.</p>
+    <div class="audience-grid text-left">
+      <div class="audience-col">
+        <h3>Roles</h3>
+        <div class="audience-tags">
+          <span class="audience-tag highlight">VP Public Policy</span>
+          <span class="audience-tag highlight">Head of Corporate Affairs</span>
+          <span class="audience-tag">Chief of Staff</span>
+          <span class="audience-tag">Head of Communications</span>
+          <span class="audience-tag">Government Relations Lead</span>
+          <span class="audience-tag">Regulatory Counsel</span>
+        </div>
+      </div>
+      <div class="audience-col">
+        <h3>Industries & Regions</h3>
+        <div class="audience-tags">
+          <span class="audience-tag highlight">Crypto / Digital Assets</span>
+          <span class="audience-tag highlight">Fintech</span>
+          <span class="audience-tag">Pharma</span>
+          <span class="audience-tag">Energy</span>
+          <span class="audience-tag highlight">LatAm + US</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Pricing ── -->
+<section id="pricing">
+  <div class="container text-center">
+    <p class="section-label">Pricing</p>
+    <h2>One product. Fair pricing by region.</h2>
+    <p class="section-sub">Meridian is per-seat SaaS with annual plans available. No hidden fees, no feature gating.</p>
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <p class="price-region">United States</p>
+        <p class="price-amount">$99<span class="price-unit">/user/mo</span></p>
+        <p class="price-desc">Annual billing available</p>
+        <ul class="price-features">
+          <li>Unlimited stakeholder profiles</li>
+          <li>AI auto-enrichment</li>
+          <li>Real-time Slack alerts</li>
+          <li>One-click meeting briefs</li>
+          <li>Relationship mapping</li>
+          <li>Multi-tenant with role-based access</li>
+        </ul>
+        <a href="#cta-footer" class="btn btn-primary" style="width:100%;justify-content:center">Request Early Access</a>
+      </div>
+      <div class="price-card">
+        <p class="price-region">Latin America</p>
+        <p class="price-amount">$59<span class="price-unit">/user/mo</span></p>
+        <p class="price-desc">Annual billing available</p>
+        <ul class="price-features">
+          <li>Unlimited stakeholder profiles</li>
+          <li>AI auto-enrichment</li>
+          <li>Real-time Slack alerts</li>
+          <li>One-click meeting briefs</li>
+          <li>Relationship mapping</li>
+          <li>Multi-tenant with role-based access</li>
+        </ul>
+        <a href="#cta-footer" class="btn btn-outline" style="width:100%;justify-content:center">Request Early Access</a>
+      </div>
+    </div>
+    <p class="price-note">All features included at every tier. Annual plans: contact us for pricing.</p>
+  </div>
+</section>
+
+<!-- ── CTA Footer ── -->
+<section id="cta-footer">
+  <div class="container">
+    <p class="section-label" style="color:var(--slate-400)">Get Early Access</p>
+    <h2>Stop tracking regulators in spreadsheets.</h2>
+    <p class="cta-sub">Meridian is onboarding early access teams now. Join the waitlist and be first in line when we open seats in your region.</p>
+    <form class="waitlist-form" id="waitlistForm" onsubmit="handleSubmit(event)">
+      <input type="email" placeholder="Work email address" required id="emailInput">
+      <button type="submit" class="btn btn-white btn-lg">Join the Waitlist</button>
+    </form>
+    <div class="form-success" id="formSuccess">
+      <h3>You're on the list.</h3>
+      <p>We'll reach out as soon as early access opens in your region. No spam — just a note when it's time.</p>
+    </div>
+    <p class="form-note" id="formNote">Early access is rolling out by region. No spam, ever.</p>
+  </div>
+</section>
+</main>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container">
+    <p class="copy">&copy; 2026 Meridian. All rights reserved.</p>
+    <div class="links">
+      <a href="mailto:hello@meridian.ai">Contact</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('waitlistForm').style.display = 'none';
+  document.getElementById('formNote').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
